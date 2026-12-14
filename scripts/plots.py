@@ -1,10 +1,8 @@
 """All plots. Every function saves one .png file into results/."""
 
 import matplotlib
-matplotlib.use("Agg")  # save files without opening windows
 import matplotlib.pyplot as plt
 from scipy import stats
-
 from config import HOURS_COL, RESULTS_DIR, SCORE_COL
 from group_tests import get_group_names, get_scores_by_group
 
