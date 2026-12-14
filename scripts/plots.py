@@ -1,6 +1,5 @@
 """All plots. Every function saves one .png file into results/."""
 
-import matplotlib
 import matplotlib.pyplot as plt
 from scipy import stats
 from config import HOURS_COL, RESULTS_DIR, SCORE_COL
