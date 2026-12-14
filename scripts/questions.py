@@ -1,5 +1,6 @@
 """Required questions Q1-Q5."""
 
+import pandas as pd
 from config import CATEGORY_COL, HIGH_SCORE, HOURS_COL, ID_COL, SCORE_COL, TOP_N
 
 
@@ -25,8 +26,11 @@ def q2_top_bottom(df, n=TOP_N):
 
 def q3_by_category(df):
     """Q3: number of students and mean exam score in each AI usage group."""
-    summary = df.groupby(CATEGORY_COL)[SCORE_COL].agg(["count", "mean"])
-    return summary.sort_values("mean", ascending=False)
+    mean_score = df.groupby(CATEGORY_COL)[SCORE_COL].mean()
+    n_students = df[CATEGORY_COL].value_counts()
+    summary = pd.DataFrame({"count": n_students, "mean": mean_score})
+    summary = summary.sort_values("mean", ascending=False)
+    return summary
 
 
 def q4_high_scorers(df, threshold=HIGH_SCORE):

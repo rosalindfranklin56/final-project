@@ -3,8 +3,8 @@
 Dep. Variable:       Final_Exam_Score   R-squared:                       0.853
 Model:                            OLS   Adj. R-squared:                  0.853
 Method:                 Least Squares   F-statistic:                     3349.
-Date:                Sun, 13 Dec 2026   Prob (F-statistic):               0.00
-Time:                        13:25:42   Log-Likelihood:                -13591.
+Date:                Mon, 14 Dec 2026   Prob (F-statistic):               0.00
+Time:                        18:54:58   Log-Likelihood:                -13591.
 No. Observations:                4633   AIC:                         2.720e+04
 Df Residuals:                    4624   BIC:                         2.726e+04
 Df Model:                           8                                         
