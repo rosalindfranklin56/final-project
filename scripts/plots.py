@@ -5,7 +5,8 @@ matplotlib.use("Agg")  # save files without opening windows
 import matplotlib.pyplot as plt
 from scipy import stats
 
-from config import CATEGORY_COL, HOURS_COL, RESULTS_DIR, SCORE_COL
+from config import HOURS_COL, RESULTS_DIR, SCORE_COL
+from group_tests import get_group_names, get_scores_by_group
 
 SCORE_LABEL = "Final exam score (points)"
 PREDICTOR_LABELS = {
@@ -72,10 +73,10 @@ def plot_correlation_heatmap(corr):
 
 def plot_boxplot_by_group(df):
     """Box plot: distribution of exam scores in each AI usage group."""
-    groups = sorted(df[CATEGORY_COL].unique())
-    data = [df.loc[df[CATEGORY_COL] == name, SCORE_COL] for name in groups]
+    names = get_group_names(df)
+    scores_by_group = get_scores_by_group(df)
     fig, ax = plt.subplots(figsize=(7, 4.5))
-    ax.boxplot(data, tick_labels=groups)
+    ax.boxplot(scores_by_group, tick_labels=names)
     ax.set_title("Exam scores by AI usage purpose")
     ax.set_xlabel("AI usage purpose")
     ax.set_ylabel(SCORE_LABEL)

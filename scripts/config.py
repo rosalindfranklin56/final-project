@@ -26,3 +26,4 @@ ALPHA = 0.05
 HIGH_SCORE = 80
 TOP_N = 3
 REFERENCE_GROUP = "Not Used"
+MAX_VARIANCE_RATIO = 2  # rule of thumb: variances are "similar enough" below this

@@ -26,8 +26,8 @@ def run_questions(df):
     print(q3_table.round(2))
 
     print("\n--- Q4: high scorers ---")
-    high, percent = q.q4_high_scorers(df)
-    print(f"{len(high)} students ({percent:.1f}%) scored {HIGH_SCORE} or more")
+    students_with_high_score, percent = q.q4_high_scorers(df)
+    print(f"{len(students_with_high_score)} students ({percent:.1f}%) scored {HIGH_SCORE} or more")
 
     print("\n--- Q5: study hours vs exam score ---")
     print(f"Pearson r = {q.q5_correlation(df):.2f}")
