@@ -3,25 +3,25 @@
 import pandas as pd
 import statsmodels.formula.api as smf
 from scipy import stats
-
 from config import CATEGORY_COL, NUMERIC_COLS, REFERENCE_GROUP, RESULTS_DIR, SCORE_COL
 
 
 def predictor_columns():
     """All numeric columns except the response (exam score)."""
-    return [col for col in NUMERIC_COLS if col != SCORE_COL]
-
-
-def simple_regression(df, predictor):
-    """Simple linear regression: score = intercept + slope * predictor."""
-    return stats.linregress(df[predictor], df[SCORE_COL])
+    predictors = []
+    for column in NUMERIC_COLS:
+        # The exam score is what we predict, so it is not a predictor
+        if column != SCORE_COL:
+            predictors.append(column)
+    return predictors
 
 
 def simple_regressions(df):
     """One simple regression per numeric predictor, sorted by R-squared."""
     rows = []
     for predictor in predictor_columns():
-        result = simple_regression(df, predictor)
+        # Simple linear regression: score = intercept + slope * predictor
+        result = stats.linregress(df[predictor], df[SCORE_COL])
         rows.append({
             "predictor": predictor,
             "slope": result.slope,
@@ -37,13 +37,22 @@ def simple_regressions(df):
 def build_formula():
     """Formula: score ~ all other numeric columns + AI usage group (dummy coded)."""
     predictors = predictor_columns()
-    category = f'C({CATEGORY_COL}, Treatment("{REFERENCE_GROUP}"))'
-    return f"{SCORE_COL} ~ " + " + ".join(predictors + [category])
+    ai_group_term = f'C({CATEGORY_COL}, Treatment("{REFERENCE_GROUP}"))'
+    # All terms of the model: 5 numeric predictors + the AI group
+    all_terms = predictors + [ai_group_term]
+    # Join them with " + "
+    right_side = " + ".join(all_terms)
+    # Final formula: "response ~ predictors"
+    formula = f"{SCORE_COL} ~ {right_side}"
+    return formula
 
 
 def fit_regression(df):
     """Fit an ordinary least squares (OLS) model."""
-    return smf.ols(build_formula(), data=df).fit()
+    formula = build_formula()
+    model = smf.ols(formula, data=df)
+    fitted_model = model.fit()
+    return fitted_model
 
 
 def save_summary(model):
@@ -53,11 +62,11 @@ def save_summary(model):
     return path
 
 
-def _short_name(term):
+def _short_name(name):
     """Shorten dummy names: 'C(AI_Usage_Purpose, ...)[T.Summarization]' -> 'AI: Summarization'."""
-    if "[T." not in term:
-        return term
-    group = term.split("[T.")[1].rstrip("]")
+    if "[T." not in name:
+        return name
+    group = name.split("[T.")[1].rstrip("]")
     return f"AI: {group}"
 
 
